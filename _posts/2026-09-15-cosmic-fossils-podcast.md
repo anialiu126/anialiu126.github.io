@@ -20,7 +20,7 @@ I recently recorded two episodes of <em>Cosmic Fossils</em>, the podcast of the 
 
 🎙️ Listen on <a href="https://open.spotify.com/show/5h74Xcz0TDQHvSscUhp9sG" target="_blank" rel="noopener">Spotify</a>, <a href="https://podcasts.apple.com/us/podcast/cosmic-fossils/id6811229846" target="_blank" rel="noopener">Apple Podcasts</a> or <a href="https://www.rakiura.co/labs/gw-paleontology/series/cosmic-fossils" target="_blank" rel="noopener">Rakiura</a>.
 
-<div class="row mt-4" style="clear: both">
+<div class="row mt-4 talk-banner" style="clear: both">
     <div class="col-sm mt-3">
         {% include figure.liquid loading="lazy" path="assets/img/cosmic-fossils-pillars.jpg" class="img-fluid rounded z-depth-1" alt="The Pillars of Creation in the Eagle Nebula, imaged by the Hubble Space Telescope" %}
     </div>

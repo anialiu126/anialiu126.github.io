@@ -6,7 +6,8 @@
 {% assign shown_posts = pinned_posts | concat: other_posts %}
 <div class="recent-talks">
   {% for post in shown_posts limit: include.limit %}
-    <a class="recent-talk" href="{{ post.url | relative_url }}">
+    {% assign anchor = post.anchor | default: post.title | slugify %}
+    <a class="recent-talk" href="{{ '/talks/' | relative_url }}#{{ anchor }}">
       <div class="recent-talk__thumb">
         {% if post.thumbnail %}
           <img src="{{ post.thumbnail | relative_url }}" alt="" loading="lazy" width="600" height="338">

@@ -488,3 +488,198 @@ html[data-theme="dark"] .quiet-hero__credit .credit-dark {
   font-weight: 500;
   letter-spacing: 0;
 }
+
+/* ---- Talks page: all posts in one stream, newest first ----------------- */
+/* (flat CSS, no nesting, so the block can be pasted into standalone previews) */
+.talk-stream {
+  max-width: 940px;
+  margin: 0 auto;
+}
+/* timeline: [date / category] | line + circle | post */
+.talk-entry {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  column-gap: 1.6rem;
+  scroll-margin-top: 5rem; /* keep anchored titles clear of the fixed navbar */
+}
+.talk-entry__meta {
+  text-align: right;
+  padding-top: 0.45rem;
+}
+.talk-entry__date {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--global-text-color);
+  white-space: nowrap;
+}
+.talk-entry__cat {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--global-text-color-light);
+  margin-top: 0.1rem;
+}
+.talk-entry__main {
+  position: relative;
+  border-left: 2px solid var(--global-divider-color);
+  padding: 0 0 3rem 2rem;
+  min-width: 0;
+}
+.talk-entry__main::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 0.6rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--global-bg-color);
+  border: 3px solid var(--global-theme-color);
+}
+.talk-entry:target .talk-entry__main::before,
+.talk-entry:hover .talk-entry__main::before {
+  background: var(--global-theme-color);
+}
+.talk-entry:last-child .talk-entry__main {
+  border-image: linear-gradient(var(--global-divider-color), transparent) 1;
+}
+@media (max-width: 576px) {
+  .talk-entry {
+    grid-template-columns: 1fr;
+  }
+  .talk-entry__meta {
+    text-align: left;
+    padding: 0 0 0.2rem 1.4rem;
+    border-left: 2px solid var(--global-divider-color);
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+  }
+  .talk-entry__main {
+    padding-left: 1.4rem;
+  }
+  .talk-entry__main::before {
+    top: -1.35rem;
+  }
+}
+.talk-entry__title {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+.talk-entry__title a {
+  color: var(--global-text-color);
+  text-decoration: none;
+}
+.talk-entry__title .talk-entry__link {
+  margin-left: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--global-text-color-light);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.talk-entry__title:hover .talk-entry__link,
+.talk-entry__title .talk-entry__link:focus {
+  opacity: 1;
+}
+@media (hover: none) {
+  .talk-entry__title .talk-entry__link {
+    opacity: 0.6;
+  }
+}
+/* headings inside a post stay smaller than the post title */
+.talk-entry__body h2,
+.talk-entry__body h3,
+.talk-entry__body h4 {
+  font-size: 1.15rem;
+  margin: 0 0 0.6rem;
+}
+.talk-entry__body::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* Photo rows with 2+ images: one line, uniform crop */
+.talk-entry__body .row:has(> [class*="col"] + [class*="col"]) {
+  flex-wrap: nowrap;
+}
+.talk-entry__body .row:has(> [class*="col"] + [class*="col"]) > [class*="col"] {
+  flex: 1 1 0;
+  max-width: none;
+}
+.talk-entry__body .row:not(.photo-row-natural):has(> [class*="col"] + [class*="col"]) img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+/* rows of photos with different shapes (e.g. portrait photo + wide figure):
+   no cropping; the columns' inline flex ratios keep the heights equal */
+.talk-entry__body .photo-row-natural img {
+  width: 100%;
+  height: auto;
+}
+/* exactly two images: a bit narrower than full width */
+.talk-entry__body .row:has(> [class*="col"]:nth-child(2):last-child) {
+  max-width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-width: 576px) {
+  .talk-entry__body .row:has(> [class*="col"] + [class*="col"]),
+  .talk-entry__body .row:has(> [class*="col"]:nth-child(2):last-child) {
+    flex-wrap: wrap;
+    max-width: none;
+  }
+  .talk-entry__body .row:has(> [class*="col"] + [class*="col"]) > [class*="col"] {
+    flex: 0 0 50%;
+  }
+}
+/* single images: cap the height instead of filling the column */
+.talk-entry__body .row:not(.talk-banner):not(:has(> [class*="col"] + [class*="col"])) img {
+  max-height: 300px;
+  width: auto;
+  max-width: 100%;
+  display: block;
+  margin: 0 auto;
+}
+/* wide decorative image (Cosmic Fossils): show as a short banner strip */
+.talk-entry__body .talk-banner img {
+  width: 100%;
+  max-width: none;
+  height: 170px;
+  max-height: none;
+  object-fit: cover;
+}
+/* the Instagram reel is smaller in the stream than on its own page */
+.talk-entry__body .scicomm-reel {
+  width: 180px;
+}
+
+/* Side image for short talk posts (clickable still of the recording) */
+.talk-side-img {
+  float: right;
+  width: 300px;
+  max-width: 45%;
+  margin: 0.3rem 0 1rem 1.7rem;
+}
+.talk-side-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  transition: transform 0.3s ease;
+}
+.talk-side-img:hover img {
+  transform: scale(1.02);
+}
+@media (max-width: 576px) {
+  .talk-side-img {
+    float: none;
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 1rem;
+  }
+}

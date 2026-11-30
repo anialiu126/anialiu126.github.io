@@ -12,13 +12,13 @@ I attended the LIGO-Virgo-KAGRA (LVK) Collaboration Meeting in Toyama, Japan, wh
 
 <div class="row mt-3">
     <div class="col-sm-4 mt-3">
-        {% include figure.liquid loading="eager" path="assets/img/IMG_5095.jpg" class="img-fluid rounded z-depth-1" %}
+        {% include figure.liquid loading="lazy" path="assets/img/IMG_5095.jpg" class="img-fluid rounded z-depth-1" %}
     </div>
     <div class="col-sm-4 mt-3">
-        {% include figure.liquid loading="eager" path="assets/img/IMG_4901.jpg" class="img-fluid rounded z-depth-1" %}
+        {% include figure.liquid loading="lazy" path="assets/img/IMG_4901.jpg" class="img-fluid rounded z-depth-1" %}
     </div>
     <div class="col-sm-4 mt-3">
-        {% include figure.liquid loading="eager" path="assets/img/IMG_1778.JPG" class="img-fluid rounded z-depth-1" %}
+        {% include figure.liquid loading="lazy" path="assets/img/IMG_1778.JPG" class="img-fluid rounded z-depth-1" %}
     </div>
 </div>
 

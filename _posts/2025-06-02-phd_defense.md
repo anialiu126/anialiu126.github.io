@@ -1,6 +1,6 @@
 ---
 layout: post
-title: I defended my PhD! 🎓🥳
+title: I defended my PhD!
 date: 2025-06-02
 description: I defended my PhD at the Chinese University of Hong Kong.
 tags: phd

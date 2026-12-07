@@ -572,6 +572,17 @@ html[data-theme="dark"] .quiet-hero__credit .credit-dark {
   color: var(--global-text-color);
   text-decoration: none;
 }
+/* no hover underline on talk titles or the about-page talks block;
+   titles keep their larger size so they stand apart from the text */
+.talk-entry__title a:hover,
+.talk-entry__title a:focus,
+.about-section-title a:hover,
+.about-section-title a:focus,
+.about-section-title a:active,
+a.recent-talk:hover,
+.recent-talks__more a:hover {
+  text-decoration: none;
+}
 .talk-entry__title .talk-entry__link {
   margin-left: 0.4rem;
   font-size: 0.9rem;
@@ -684,4 +695,12 @@ html[data-theme="dark"] .quiet-hero__credit .credit-dark {
     max-width: none;
     margin: 0 0 1rem;
   }
+}
+
+/* ---- Footer: smaller, quieter line ------------------------------------ */
+footer.fixed-bottom {
+  font-size: 0.7rem;
+}
+html[data-theme="dark"] footer.fixed-bottom {
+  border-top: 1px solid var(--global-divider-color);
 }

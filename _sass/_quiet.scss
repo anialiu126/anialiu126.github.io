@@ -698,9 +698,19 @@ a.recent-talk:hover,
 }
 
 /* ---- Footer: smaller, quieter line ------------------------------------ */
-footer.fixed-bottom {
-  font-size: 0.7rem;
-}
-html[data-theme="dark"] footer.fixed-bottom {
-  border-top: 1px solid var(--global-divider-color);
+/* sits at the very end of the page (footer_fixed: false), not pinned while scrolling */
+footer.sticky-bottom {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  font-size: 0.75rem;
+  color: var(--global-text-color-light);
+
+  a {
+    color: var(--global-text-color-light);
+    text-decoration: underline;
+    text-decoration-color: var(--global-divider-color);
+  }
+  a:hover {
+    color: var(--global-theme-color);
+  }
 }

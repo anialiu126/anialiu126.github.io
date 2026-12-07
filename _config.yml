@@ -10,7 +10,6 @@ email: aliu3@perimeterinstitute.ca
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   Anna (Ania) Liu is a gravitational-wave astrophysicist and Postdoctoral Fellow at the Perimeter Institute for Theoretical Physics, working on black-hole ringdown, lensing, and tests of general relativity.
 footer_text: >
-  ania.phys@gmail.com 
   Built with <a href="https://jekyllrb.com/" target="_blank">Jekyll</a>, design inspired by the <a href="https://github.com/alshedivat/al-folio" target="_blank">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 keywords: jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty
@@ -48,7 +47,7 @@ rss_icon: true
 # -----------------------------------------------------------------------------
 
 navbar_fixed: true
-footer_fixed: true
+footer_fixed: false
 search_enabled: false
 socials_in_search: true
 bib_search: true
